@@ -1,0 +1,28 @@
+{
+  "ozet": "3 durak ve 1 iş çıkardım. Ekmek için fırın tahmin ettim. Cuma 17:00'deki teslimi takvime ekledim.",
+  "duraklar": [
+    {
+      "yer_arama": "Migros",
+      "alinacaklar": "2 litre süt, 30'lu yumurta, deterjan"
+    },
+    {
+      "yer_arama": "eczane",
+      "alinacaklar": "Parol, yara bandı"
+    },
+    {
+      "yer_arama": "fırın",
+      "alinacaklar": "2 ekmek"
+    }
+  ],
+  "son_varis": "EV",
+  "isler": [
+    {
+      "baslik": "Üst yazıyı İnsan Kaynaklarına gönder",
+      "tarih_saat": "2026-12-18 17:00",
+      "hatirlat_dk_once": 1440,
+      "takvime_ekle": true,
+      "not": ""
+    }
+  ],
+  "alisveris_listesi": "- 2 litre süt\n- 30'lu yumurta\n- deterjan\n- Parol\n- yara bandı\n- 2 ekmek"
+}
