@@ -2,8 +2,8 @@
 
 Telefonun arkasına iki kez dokun, konuş. Kestirme şunları kendisi yapar:
 
-1. Konuşmanı yazıya çevirir ve Claude'a gönderir.
-2. Claude ne söylediğini ayıklar: duraklar, her durakta alınacaklar, son varış yeri, işler ve tarihler.
+1. Konuşmanı yazıya çevirir ve Gemini'ye (ücretsiz) gönderir.
+2. Gemini ne söylediğini ayıklar: duraklar, her durakta alınacaklar, son varış yeri, işler ve tarihler.
 3. Her durak için yakınındaki dükkânı bulur ve **o konuma vardığında** "Burada şunları al" diye bildirim veren bir anımsatıcı kurar.
 4. Tüm alışveriş listesini Notlar'a kaydeder.
 5. İşleri takvime (Google Takvim dahil) ekler ve hatırlatıcı kurar.
@@ -16,11 +16,15 @@ Telefonun arkasına iki kez dokun, konuş. Kestirme şunları kendisi yapar:
 
 ## 0. Bir kerelik hazırlık (10 dakika)
 
-**a) Claude API anahtarı**
-1. Bilgisayardan ya da telefondan `platform.claude.com` adresine gir. Bu, claude.ai hesabından ayrı bir hesap; aynı e-postayla açabilirsin.
-2. Ödeme bölümünden az bir kredi yükle. 5 dolar aylarca yeter: bir konuşma yaklaşık 1–3 sent tutuyor.
-3. **API Keys → Create Key** ile bir anahtar oluştur ve kopyala (`sk-ant-...` ile başlar).
-   Bu anahtar şifre gibidir: kimseyle paylaşma, ekran görüntüsünde gösterme.
+**a) Ücretsiz Gemini API anahtarı** (para yüklemen gerekmiyor)
+1. Telefondan ya da bilgisayardan `aistudio.google.com` adresine Google hesabınla gir.
+2. **Get API key → Create API key** ile bir anahtar oluştur ve kopyala (`AIza...` ile başlar). Ödeme bilgisi girme; ücretsiz kullanım hakkı günlük kişisel kullanım için yeter.
+3. Bu anahtar şifre gibidir: kimseyle paylaşma, ekran görüntüsünde gösterme.
+4. Bilmen gereken: Google ücretsiz kullanımda gönderilen metinleri ürünlerini geliştirmek için kullanabiliyor. Konuşmalarına çok özel bilgiler koyma.
+
+> Neden Claude ya da Gemini aboneliğin kullanılamıyor? Sohbet aboneliği (Claude Pro, Gemini Advanced vb.) yalnızca kendi uygulamalarında geçiyor. Kestirmeler gibi dışarıdan bağlanan araçlar için ayrı bir API anahtarı gerekiyor. Gemini'nin ücretsiz API hakkı bu yüzden en kolay yol.
+>
+> İleride Claude'u kullanmak istersen `istek-sablonu.json` ve en alttaki "Claude ile kullanmak" bölümü hazır.
 
 **b) Google Takvim'i iPhone'a bağla** (takvime eklenen işlerin Google'da da görünmesi için)
 Ayarlar → Takvim → Hesaplar → Hesap Ekle → Google → Takvimler açık.
@@ -40,39 +44,37 @@ Ayarlar → Gizlilik ve Güvenlik → Konum Servisleri:
 
 Kestirmeler uygulaması → sağ üstte **+** → adını **Asistan** koy. Aşağıdaki eylemleri sırayla ekle. Eylem adları Türkçe; parantez içinde İngilizce adları var, arama kutusuna ikisinden birini yazarak bulabilirsin. iOS sürümüne göre Türkçe adlar biraz farklı olabilir.
 
-### Bölüm A: Dinle ve Claude'a gönder
+### Bölüm A: Dinle ve Gemini'ye gönder
 
 | # | Eylem | Ayar |
 |---|---|---|
 | 1 | **Metni Dikte Et** (Dictate Text) | Dil: Türkçe. Dinlemeyi Durdur: *Duraklayınca* (uzun konuşacaksan *Dokununca* seç). |
 | 2 | **Metni Değiştir** (Replace Text) | `"` karakterini `'` ile değiştir; girdi: *Dikte Edilen Metin*. (JSON'un bozulmasını önler.) |
 | 3 | **Tarihi Biçimlendir** (Format Date) | Tarih: *Geçerli Tarih*. Biçim: Özel, `yyyy-MM-dd HH:mm EEEE`. Dil Türkçe ise gün adı da Türkçe gelir. |
-| 4 | **Metin** (Text) | `istek-sablonu.json` dosyasının **tamamını** buraya yapıştır. Sonra metnin sonundaki `«TARIH»` yazısını sil, yerine 3. adımdaki *Biçimlendirilmiş Tarih* değişkenini koy. `«KONUSMA»` yazısını sil, yerine 2. adımdaki *Güncellenmiş Metin* değişkenini koy. |
-| 5 | **URL'nin İçeriğini Al** (Get Contents of URL) | URL: `https://api.anthropic.com/v1/messages`. Yöntem: **POST**. Başlıklar (Headers) aşağıda. İstek Gövdesi: **Dosya**, değer olarak 4. adımdaki *Metin*. |
+| 4 | **Metin** (Text) | `gemini-istek-sablonu.json` dosyasının **tamamını** buraya yapıştır. Sonra metnin içindeki `«TARIH»` yazısını sil, yerine 3. adımdaki *Biçimlendirilmiş Tarih* değişkenini koy. `«KONUSMA»` yazısını sil, yerine 2. adımdaki *Güncellenmiş Metin* değişkenini koy. |
+| 5 | **URL'nin İçeriğini Al** (Get Contents of URL) | URL: `https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent`. Yöntem: **POST**. Başlıklar (Headers) aşağıda. İstek Gövdesi: **Dosya**, değer olarak 4. adımdaki *Metin*. |
 
 5. adımın başlıkları:
 
 | Anahtar | Değer |
 |---|---|
-| `x-api-key` | senin `sk-ant-...` anahtarın |
-| `anthropic-version` | `2026-10-21` |
-| `anthropic-beta` | `server-side-fallback-2026-07-01` |
+| `x-goog-api-key` | senin `AIza...` anahtarın |
 | `content-type` | `application/json` |
 
 ### Bölüm B: Cevabı aç
 
-Claude'un cevabında önce bir "düşünme" bloğu, sonra asıl metin gelir. Metni ayıklıyoruz:
+Gemini'nin cevabı `candidates → content → parts → text` içinde gelir:
 
 | # | Eylem | Ayar |
 |---|---|---|
-| 6 | **Sözlük Değerini Al** (Get Dictionary Value) | Anahtar: `content`, girdi: *URL'nin İçeriği*. |
-| 7 | **Her Biriyle Tekrarla** (Repeat with Each) | 6. adımın sonucu üzerinde. |
-| 7a | ↳ **Sözlük Değerini Al** | Anahtar: `type`, girdi: *Tekrar Öğesi*. |
-| 7b | ↳ **Eğer** (If) | *Sözlük Değeri* **şuna eşit:** `text` |
-| 7c | ↳↳ **Sözlük Değerini Al** | Anahtar: `text`, girdi: *Tekrar Öğesi*. |
-| 7d | ↳↳ **Değişken Ayarla** (Set Variable) | Ad: `Cevap`. |
-| 7e | ↳ *Eğer Bitir / Tekrarla Bitir* | Otomatik eklenir. |
-| 8 | **Girdiden Sözlük Al** (Get Dictionary from Input) | Girdi: `Cevap` değişkeni. Sonra **Değişken Ayarla** → `Plan`. |
+| 6 | **Sözlük Değerini Al** (Get Dictionary Value) | Anahtar: `candidates`, girdi: *URL'nin İçeriği*. |
+| 7 | **Listeden Öğe Al** (Get Item from List) | *İlk Öğe*. |
+| 8 | **Sözlük Değerini Al** | Anahtar: `content`. Ardından bir **Sözlük Değerini Al** daha: anahtar `parts`. |
+| 9 | **Listeden Öğe Al** | *Son Öğe* (asıl cevap son parçadadır). |
+| 10 | **Sözlük Değerini Al** | Anahtar: `text`. |
+| 11 | **Girdiden Sözlük Al** (Get Dictionary from Input) | Girdi: 10. adımın sonucu. Sonra **Değişken Ayarla** → `Plan`. |
+
+> Aşağıdaki bölümlerdeki adım numaraları ilk sürümden kaldı. Sırayla eklemen yeterli, numaralar önemli değil.
 
 ### Bölüm C: Duraklar → varınca bildirim + rota
 
@@ -134,7 +136,7 @@ Diğer yollar:
 
 > "Migros'tan iki litre süt, otuzluk yumurta ve deterjan alacağım. Eczaneden Parol ve yara bandı. Bir de iki ekmek. Sonra eve gideceğim. Ayrıca üst yazıyı cuma beşe kadar insan kaynaklarına göndermem lazım, bir gün önceden hatırlat."
 
-Claude'un döndürdüğü yapı için `ornek-cevap.json` dosyasına bak. Sonuç:
+Gelen cevabın yapısı için `ornek-cevap.json` dosyasına bak. Sonuç:
 - 3 konumlu anımsatıcı: Migros, en yakın eczane, en yakın fırın.
 - Notlar'da alışveriş listesi.
 - Google Takvim'de cuma 17:00'de "Üst yazıyı İnsan Kaynaklarına gönder" etkinliği ve perşembe 17:00'de bir hatırlatıcı.
@@ -148,5 +150,14 @@ Claude'un döndürdüğü yapı için `ornek-cevap.json` dosyasına bak. Sonuç:
 - Google Maps mobilde ara durak sayısını sınırlayabilir. 3–4'ten fazla durak varsa rotayı kontrol et.
 - Konumlu anımsatıcılar varınca bir kez çalışır. İşin bitince anımsatıcıyı tamamla.
 - Kestirmede API anahtarın var. Kestirmeyi **başkasıyla paylaşma**. Paylaşmak istersen önce anahtarı sil.
-- Daha ucuz çalışsın istersen `istek-sablonu.json` içinde `claude-opus-5-5` yerine `claude-haiku-5-5` yaz ve `"fallbacks":"default",` kısmını sil (Haiku'da bu seçenek yok). Kısa listelerde yeterli olur ama karmaşık cümlelerde daha çok hata yapabilir.
-- Bir şey ters giderse: 5. adımdan sonra geçici olarak **Hızlı Bakış** (Quick Look) eylemi ekle ve gelen cevabı gör. `error` yazıyorsa genelde anahtar ya da başlıklar yanlıştır.
+- Bir şey ters giderse: 5. adımdan sonra geçici olarak **Hızlı Bakış** (Quick Look) eylemi ekle ve gelen cevabı gör. `error` yazıyorsa genelde anahtar ya da başlıklar yanlıştır. `429` ya da `RESOURCE_EXHAUSTED` görürsen ücretsiz günlük hakkın dolmuştur; ertesi gün tekrar dene. Model adının bulunamadığını söyleyen bir hata gelirse URL'deki `gemini-4-hydrogen` yerine `gemini-flash-latest` yaz.
+
+---
+
+## Claude ile kullanmak (ücretli, isteğe bağlı)
+
+`platform.claude.com` adresinden kredi yükleyip API anahtarı alırsan Bölüm A ve B'yi şöyle değiştir:
+- 4. adımda `istek-sablonu.json` dosyasını yapıştır.
+- 5. adımda URL `https://api.anthropic.com/v1/messages`; başlıklar: `x-api-key` (anahtarın), `anthropic-version: 2026-10-21`, `anthropic-beta: server-side-fallback-2026-07-01`, `content-type: application/json`.
+- Cevapta `content` listesinin içinden `type` değeri `text` olan öğenin `text` alanını al (ilk öğe boş bir "düşünme" bloğudur).
+- Bir konuşma yaklaşık 1–3 sent tutar.
