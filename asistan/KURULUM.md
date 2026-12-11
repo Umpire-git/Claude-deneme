@@ -1,80 +1,52 @@
-# Sesli Asistan: iPhone Kurulumu
+# Sesli Asistan: Aboneliğinle, API'siz iPhone kurulumu
 
-Telefonun arkasına iki kez dokun, konuş. Kestirme şunları kendisi yapar:
+API anahtarı ya da kredi gerekmiyor. Konuşmanı **Claude uygulaması** (mevcut aboneliğin) anlıyor. Telefondaki **Asistan** kestirmesi de bu sonucu alıp işleri yapıyor.
 
-1. Konuşmanı yazıya çevirir ve Gemini'ye (ücretsiz) gönderir.
-2. Gemini ne söylediğini ayıklar: duraklar, her durakta alınacaklar, son varış yeri, işler ve tarihler.
-3. Her durak için yakınındaki dükkânı bulur ve **o konuma vardığında** "Burada şunları al" diye bildirim veren bir anımsatıcı kurar.
-4. Tüm alışveriş listesini Notlar'a kaydeder.
-5. İşleri takvime (Google Takvim dahil) ekler ve hatırlatıcı kurar.
-6. Google Maps'i bütün duraklar ve en sonda ev olacak şekilde açar.
-7. Ekranda kısa bir özet gösterir.
+**Kullanım:**
+1. Telefonun arkasına **üç kez** dokun. Claude uygulamasında "Asistan" projesi açılır.
+2. Mikrofona dokunup konuş: "Migros'tan süt, yumurta, eczaneden Parol, sonra eve gideceğim. Üst yazıyı cuma beşe kadar İK'ya göndereceğim, bir gün önce hatırlat."
+3. Claude kısa bir özet ve **Kestirmeyi çalıştır** bağlantısı verir. Bağlantıya dokun.
+   - Bağlantı çalışmazsa: JSON kutusundaki **Kopyala**'ya bas, sonra telefonun arkasına **iki kez** dokun.
+4. Kestirme her dükkân için varınca hatırlatan anımsatıcıyı kurar. Listeyi Notlar'a yazar, işleri Google Takvim'e ekler ve Google Maps rotasını açar.
 
-> Alışveriş listesini Google Keep yerine Apple'ın Notlar ve Anımsatıcılar uygulamalarına kaydediyoruz. Çünkü "o konuma varınca haber ver" özelliği iPhone'da yalnızca Anımsatıcılar'da güvenilir çalışıyor. Google Keep'in de kestirmelerin yazabileceği bir bağlantısı yok.
+> Tamamen tek tuş olmuyor, çünkü abonelik yalnızca Claude uygulamasının içinde geçiyor. Kestirme Claude'a kendisi bağlanamıyor. Aradaki tek ek adım bağlantıya dokunmak.
 
 ---
 
-## 0. Bir kerelik hazırlık (10 dakika)
+## 0. Bir kerelik hazırlık
 
-**a) Ücretsiz Gemini API anahtarı** (para yüklemen gerekmiyor)
-1. Telefondan ya da bilgisayardan `aistudio.google.com` adresine Google hesabınla gir.
-2. **Get API key → Create API key** ile bir anahtar oluştur ve kopyala (`AIza...` ile başlar). Ödeme bilgisi girme; ücretsiz kullanım hakkı günlük kişisel kullanım için yeter.
-3. Bu anahtar şifre gibidir: kimseyle paylaşma, ekran görüntüsünde gösterme.
-4. Bilmen gereken: Google ücretsiz kullanımda gönderilen metinleri ürünlerini geliştirmek için kullanabiliyor. Konuşmalarına çok özel bilgiler koyma.
+**a) Claude'da "Asistan" projesi**
+1. claude.ai'de (ya da uygulamada) **Projeler → Yeni proje**, adı **Asistan**.
+2. Projenin **Talimatlar** (Instructions) alanına `PROJE-TALIMATI.txt` dosyasının tamamını yapıştır.
+3. Bu projede yeni bir sohbet açıp bir kez dene. Cevap şu üç parçadan oluşmalı: özet, bağlantı ve JSON kutusu.
 
-> Neden Claude ya da Gemini aboneliğin kullanılamıyor? Sohbet aboneliği (Claude Pro, Gemini Advanced vb.) yalnızca kendi uygulamalarında geçiyor. Kestirmeler gibi dışarıdan bağlanan araçlar için ayrı bir API anahtarı gerekiyor. Gemini'nin ücretsiz API hakkı bu yüzden en kolay yol.
->
-> İleride Claude'u kullanmak istersen `istek-sablonu.json` ve en alttaki "Claude ile kullanmak" bölümü hazır.
+> Gemini aboneliğin varsa aynı talimatı bir **Gem** olarak da kurabilirsin. Kestirme tarafı hiç değişmez.
 
-**b) Google Takvim'i iPhone'a bağla** (takvime eklenen işlerin Google'da da görünmesi için)
+**b) Google Takvim'i iPhone'a bağla**
 Ayarlar → Takvim → Hesaplar → Hesap Ekle → Google → Takvimler açık.
 
 **c) Konum izinleri**
 Ayarlar → Gizlilik ve Güvenlik → Konum Servisleri:
-- **Anımsatıcılar:** "Uygulamayı Kullanırken" ya da daha geniş bir izin ver. Varınca gelen bildirim bu izinle çalışır.
-- **Kestirmeler:** "Uygulamayı Kullanırken". Yakındaki dükkânları bulmak için gerekiyor.
+- **Anımsatıcılar:** "Uygulamayı Kullanırken" ya da daha geniş bir izin.
+- **Kestirmeler:** "Uygulamayı Kullanırken".
 
-**d) Google Maps uygulaması yüklü olsun.** Rota bağlantısı otomatik olarak uygulamada açılır.
-
-**e) Anımsatıcılar'da "Alışveriş" adlı bir liste oluştur.**
+**d)** Google Maps yüklü olsun. Anımsatıcılar'da **Alışveriş** adlı bir liste aç.
 
 ---
 
-## 1. Kestirmeyi oluştur
+## 1. "Asistan" kestirmesini oluştur
 
-Kestirmeler uygulaması → sağ üstte **+** → adını **Asistan** koy. Aşağıdaki eylemleri sırayla ekle. Eylem adları Türkçe; parantez içinde İngilizce adları var, arama kutusuna ikisinden birini yazarak bulabilirsin. iOS sürümüne göre Türkçe adlar biraz farklı olabilir.
+Kestirmeler → **+** → adı tam olarak **Asistan** olsun (bağlantı bu adla çalışır). Eylemleri sırayla ekle. Parantez içinde İngilizce adlar var; iOS sürümüne göre Türkçe adlar biraz farklı olabilir.
 
-### Bölüm A: Dinle ve Gemini'ye gönder
-
-| # | Eylem | Ayar |
-|---|---|---|
-| 1 | **Metni Dikte Et** (Dictate Text) | Dil: Türkçe. Dinlemeyi Durdur: *Duraklayınca* (uzun konuşacaksan *Dokununca* seç). |
-| 2 | **Metni Değiştir** (Replace Text) | `"` karakterini `'` ile değiştir; girdi: *Dikte Edilen Metin*. (JSON'un bozulmasını önler.) |
-| 3 | **Tarihi Biçimlendir** (Format Date) | Tarih: *Geçerli Tarih*. Biçim: Özel, `yyyy-MM-dd HH:mm EEEE`. Dil Türkçe ise gün adı da Türkçe gelir. |
-| 4 | **Metin** (Text) | `gemini-istek-sablonu.json` dosyasının **tamamını** buraya yapıştır. Sonra metnin içindeki `«TARIH»` yazısını sil, yerine 3. adımdaki *Biçimlendirilmiş Tarih* değişkenini koy. `«KONUSMA»` yazısını sil, yerine 2. adımdaki *Güncellenmiş Metin* değişkenini koy. |
-| 5 | **URL'nin İçeriğini Al** (Get Contents of URL) | URL: `https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent`. Yöntem: **POST**. Başlıklar (Headers) aşağıda. İstek Gövdesi: **Dosya**, değer olarak 4. adımdaki *Metin*. |
-
-5. adımın başlıkları:
-
-| Anahtar | Değer |
-|---|---|
-| `x-goog-api-key` | senin `AIza...` anahtarın |
-| `content-type` | `application/json` |
-
-### Bölüm B: Cevabı aç
-
-Gemini'nin cevabı `candidates → content → parts → text` içinde gelir:
+### Bölüm A: Claude'un sonucunu al
 
 | # | Eylem | Ayar |
 |---|---|---|
-| 6 | **Sözlük Değerini Al** (Get Dictionary Value) | Anahtar: `candidates`, girdi: *URL'nin İçeriği*. |
-| 7 | **Listeden Öğe Al** (Get Item from List) | *İlk Öğe*. |
-| 8 | **Sözlük Değerini Al** | Anahtar: `content`. Ardından bir **Sözlük Değerini Al** daha: anahtar `parts`. |
-| 9 | **Listeden Öğe Al** | *Son Öğe* (asıl cevap son parçadadır). |
-| 10 | **Sözlük Değerini Al** | Anahtar: `text`. |
-| 11 | **Girdiden Sözlük Al** (Get Dictionary from Input) | Girdi: 10. adımın sonucu. Sonra **Değişken Ayarla** → `Plan`. |
-
-> Aşağıdaki bölümlerdeki adım numaraları ilk sürümden kaldı. Sırayla eklemen yeterli, numaralar önemli değil.
+| 1 | Kestirmenin ayrıntılarında (ⓘ) | **Kestirme Girdisi**: *Metin* kabul etsin. Girdi yoksa: *Devam Et*. |
+| 2 | **Eğer** (If) | *Kestirme Girdisi* **değeri var** (has any value) |
+| 2a | ↳ **Metin** | *Kestirme Girdisi* → **Değişken Ayarla** `Girdi`. |
+| 2b | ↳ **Değilse** → **Panoyu Al** (Get Clipboard) | → **Değişken Ayarla** `Girdi`. |
+| 3 | **Girdiden Sözlük Al** (Get Dictionary from Input) | Girdi: `Girdi` → **Değişken Ayarla** `Plan`. |
 
 ### Bölüm C: Duraklar → varınca bildirim + rota
 
@@ -117,47 +89,25 @@ Gemini'nin cevabı `candidates → content → parts → text` içinde gelir:
 | 18 | **Sözlük Değerini Al** | Anahtar: `ozet`, girdi: `Plan`. |
 | 19 | **Bildirim Göster** (Show Notification) | *Sözlük Değeri*. (İstersen **Metni Seslendir** ile sesli de okut.) |
 
----
-
-## 2. Tek dokunuşla çalıştır
-
-**Arkaya dokunma** (iPhone SE 2020'de var):
-Ayarlar → Erişilebilirlik → Dokunma → **Arkaya Dokunma** → *Çift Dokunma* → **Asistan**.
-Artık telefonun arkasına iki kez vurman yeterli.
-
-Diğer yollar:
-- "Hey Siri, Asistan" demek. Kestirmenin adıyla çalışır.
-- Denetim Merkezi'ne kestirme düğmesi eklemek.
-- Ana ekrana simge koymak: kestirmenin "Paylaş" menüsünde → *Ana Ekrana Ekle*.
+> Adım numaraları API'li sürümden kaldı; sırayla eklemen yeterli.
 
 ---
 
-## 3. Örnek kullanım
+## 2. Arkaya dokunma kısayolları (iPhone SE 2020'de var)
 
-> "Migros'tan iki litre süt, otuzluk yumurta ve deterjan alacağım. Eczaneden Parol ve yara bandı. Bir de iki ekmek. Sonra eve gideceğim. Ayrıca üst yazıyı cuma beşe kadar insan kaynaklarına göndermem lazım, bir gün önceden hatırlat."
+1. Kestirmeler'de ikinci bir kestirme oluştur: **Claude'u Aç**, içinde tek eylem olsun: **Uygulamayı Aç** (Open App) → Claude.
+2. Ayarlar → Erişilebilirlik → Dokunma → **Arkaya Dokunma**:
+   - **Üç Kez Dokunma** → *Claude'u Aç*
+   - **Çift Dokunma** → *Asistan* (panodaki JSON ile çalışır)
 
-Gelen cevabın yapısı için `ornek-cevap.json` dosyasına bak. Sonuç:
-- 3 konumlu anımsatıcı: Migros, en yakın eczane, en yakın fırın.
-- Notlar'da alışveriş listesi.
-- Google Takvim'de cuma 17:00'de "Üst yazıyı İnsan Kaynaklarına gönder" etkinliği ve perşembe 17:00'de bir hatırlatıcı.
-- Google Maps'te Migros → eczane → fırın → ev rotası.
-
----
-
-## Bilinen sınırlar ve ipuçları
-
-- **"En yakın" dükkân** kestirmenin çalıştığı andaki konumuna göre bulunur. Belli bir şube istiyorsan adıyla söyle: "Kadıköy Migros".
-- Google Maps mobilde ara durak sayısını sınırlayabilir. 3–4'ten fazla durak varsa rotayı kontrol et.
-- Konumlu anımsatıcılar varınca bir kez çalışır. İşin bitince anımsatıcıyı tamamla.
-- Kestirmede API anahtarın var. Kestirmeyi **başkasıyla paylaşma**. Paylaşmak istersen önce anahtarı sil.
-- Bir şey ters giderse: 5. adımdan sonra geçici olarak **Hızlı Bakış** (Quick Look) eylemi ekle ve gelen cevabı gör. `error` yazıyorsa genelde anahtar ya da başlıklar yanlıştır. `429` ya da `RESOURCE_EXHAUSTED` görürsen ücretsiz günlük hakkın dolmuştur; ertesi gün tekrar dene. Model adının bulunamadığını söyleyen bir hata gelirse URL'deki `gemini-4-hydrogen` yerine `gemini-flash-latest` yaz.
+Claude'u açınca son kullandığın sohbete döner. Asistan projesindeki sohbette kalırsan her seferinde doğrudan konuşabilirsin.
 
 ---
 
-## Claude ile kullanmak (ücretli, isteğe bağlı)
+## Bilinen sınırlar
 
-`platform.claude.com` adresinden kredi yükleyip API anahtarı alırsan Bölüm A ve B'yi şöyle değiştir:
-- 4. adımda `istek-sablonu.json` dosyasını yapıştır.
-- 5. adımda URL `https://api.anthropic.com/v1/messages`; başlıklar: `x-api-key` (anahtarın), `anthropic-version: 2026-10-21`, `anthropic-beta: server-side-fallback-2026-07-01`, `content-type: application/json`.
-- Cevapta `content` listesinin içinden `type` değeri `text` olan öğenin `text` alanını al (ilk öğe boş bir "düşünme" bloğudur).
-- Bir konuşma yaklaşık 1–3 sent tutar.
+- Claude'un ürettiği bağlantı çok uzun olabilir, ya da uygulama `shortcuts://` bağlantılarını açmayabilir. O durumda Kopyala, sonra çift dokunma yolunu kullan; sonuç aynı.
+- "En yakın" dükkân, kestirmeyi çalıştırdığın andaki konumuna göre bulunur. Belli bir şube için adıyla söyle: "Kadıköy Migros".
+- Google Maps mobilde ara durak sayısını sınırlayabilir; 3–4'ten fazla durakta rotayı kontrol et.
+- Kestirme hata verirse **Girdiden Sözlük Al**'dan önce geçici olarak **Hızlı Bakış** (Quick Look) ekle ve gelen metnin düzgün bir JSON olup olmadığına bak.
+- İleride API ile tam tek tuş istersen: `KURULUM-API.md` (Gemini ücretsiz ya da Claude ücretli).
