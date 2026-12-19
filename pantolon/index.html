@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cepli örme pantolon dikimi</title>
+<meta name="claude:search" content="Yeni başlayanlar için adım adım, çizimli bir pantolon dikim rehberi: lastikli belli, yan cepli, örme kumaştan pantolon. Ölçü kontrolü ve kalıp ayarı için küçük bir hesaplayıcı, kalıp sayfalarını birleştirme haritası, kesim planı ve 11 dikiş adımı çizimleriyle anlatılır. Dikiş kılavuzu, sewing tutorial, pantolon kalıbı rehberi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1b1d);--ink:light-dark(#12262a,#e6f0ef);--soft:light-dark(#4b6266,#a9bfbd);
+--band:light-dark(#1d5c60,#143a3d);--bandink:#f2fbfa;--mint:light-dark(#dcefec,#183133);--line:light-dark(#c9dcd9,#2a4a4c);
+--acc:light-dark(#d8432f,#ff7a63);
+--yuz:light-dark(#3f8f93,#4aa3a7);--ters:light-dark(#cfe6e3,#2c5254);--astar:light-dark(#f6c9bd,#7a4a40);--dik:light-dark(#d8432f,#ff7a63);--card:light-dark(#ffffff,#132527)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:var(--bandink)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#d6ecea;font-size:18px}
+.hero svg{width:100%;max-height:520px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 14px;font-size:15px}
+.facts b{display:block;font:600 22px Outfit,sans-serif;color:#fff}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--mint);white-space:nowrap}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--bg)}
+.scroll{overflow-x:auto}
+.warn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.warn div{background:var(--mint);border-radius:14px;padding:18px 20px}
+.warn b.big{display:block;font:700 34px Outfit,sans-serif;color:var(--acc);line-height:1.1;margin-bottom:4px}
+.mint{background:var(--mint)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input{font:16px "Source Sans 3",sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;width:100%}
+input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.small{font-size:14px;color:var(--soft)}
+.out{display:grid;gap:12px}
+.out div{background:var(--card);border-radius:14px;padding:14px 18px;border-left:0}
+.out b{font:600 26px Outfit,sans-serif;display:block;color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-weight:700}
+.steps{display:grid;gap:22px;counter-reset:s}
+.step{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.step svg{width:100%;background:var(--mint);border-radius:12px}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;margin-right:10px;font-size:19px;vertical-align:middle}
+.step ul{margin:0;padding-left:20px}.step li{margin-bottom:4px}
+.tip{display:block;margin-top:10px;padding:8px 12px;background:var(--mint);border-radius:10px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 18px;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:14px;border-radius:3px;display:inline-block}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 28px}
+.gloss div{border-top:2px solid var(--line);padding-top:8px}
+.gloss b{display:block;font-family:Outfit,sans-serif;font-size:18px}
+.mat{columns:2 260px;padding-left:20px}.mat li{margin-bottom:6px;break-inside:avoid}
+svg text{font-family:"Source Sans 3",sans-serif}
+footer{background:var(--band);color:#d6ecea}
+@media(max-width:760px){.hero .in,.two,.step{grid-template-columns:minmax(0,1fr)}.step svg{max-width:420px}form{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <h1>Lastikli belli, yan cepli örme pantolonu adım adım dikin</h1>
+   <p>Kalıbınız <b>US 20</b> beden (boy 170, bel 93, kalça 119 cm). Önce ölçünüzü kontrol edin, sonra kalıbı yazdırıp kesin, en son 11 adımda sırayla dikin. Her adımda ne yapacağınızın çizimi var.</p>
+   <ul class="facts">
+    <li><b>1 cm</b>dikiş payı (kalıpta dahil)</li>
+    <li><b>4 parça</b>ön, arka, cep, bel</li>
+    <li><b>11 adım</b>dikiş sırası</li>
+    <li><b>76,8 cm</b>bel lastiği (4,3 cm eninde)</li>
+   </ul>
+  </div>
+  <svg viewBox="0 0 420 470" role="img" aria-label="Pantolonun önden çizimi ve parça adları">
+   <defs><pattern id="g" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 Q5 0 10 10" fill="none" stroke="#9fd0cd" stroke-width="1.2"/></pattern></defs>
+   <ellipse cx="210" cy="452" rx="150" ry="10" fill="#000" opacity=".18"/>
+   <path d="M120 66 C108 160 106 270 112 440 L200 440 L206 182 L214 182 L220 440 L308 440 C314 270 312 160 300 66Z" fill="#3f8f93"/>
+   <path d="M210 66 L300 66 C312 160 314 270 308 440 L220 440 L214 182Z" fill="#2f7b7f"/>
+   <path d="M120 66 C112 120 110 160 110 190 L124 190 C124 150 128 110 136 66Z" fill="#d8eceb" opacity=".25"/>
+   <rect x="116" y="30" width="188" height="38" rx="5" fill="#4ea3a7"/>
+   <rect x="116" y="30" width="188" height="38" rx="5" fill="url(#g)"/>
+   <path d="M128 76 C122 110 121 140 124 165" fill="none" stroke="#bfe3e1" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M292 76 C298 110 299 140 296 165" fill="none" stroke="#bfe3e1" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M210 68 L210 182" stroke="#1d5c60" stroke-width="2"/>
+   <path d="M114 428 L200 428 M220 428 L306 428" stroke="#bfe3e1" stroke-width="2" stroke-dasharray="5 4"/>
+   <g fill="#fff" font-size="15" font-weight="600">
+    <path d="M304 46 H350" stroke="#fff"/><text x="354" y="42">Bel bandı</text><text x="354" y="58" font-weight="400" font-size="13">içinde lastik</text>
+    <path d="M298 120 H350" stroke="#fff"/><text x="354" y="116">Yan cep</text><text x="354" y="132" font-weight="400" font-size="13">yan dikişte</text>
+    <path d="M210 150 H160 V30" stroke="#fff" opacity="0"/>
+    <path d="M206 170 L150 230 H18" stroke="#fff"/><text x="18" y="224">Ağ dikişi</text>
+    <path d="M218 300 H350" stroke="#fff"/><text x="354" y="296">İç bacak</text><text x="354" y="312" font-weight="400" font-size="13">dikişi</text>
+    <path d="M112 330 H18" stroke="#fff"/><text x="18" y="324">Yan dikiş</text>
+    <path d="M306 428 H350" stroke="#fff"/><text x="354" y="424">Paça kıvırma</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Bölümler">
+ <a href="#uyari">Önce oku</a><a href="#olcu">Ölçü ve değişiklik</a><a href="#malzeme">Malzeme</a><a href="#kalip">Kalıbı birleştir</a><a href="#kesim">Kesim</a><a href="#dikis">Dikiş sırası</a><a href="#sozluk">Sözlük</a><a href="#sorun">Sorun çıkarsa</a>
+</nav>
+
+<section class="band" id="uyari">
+ <div class="in">
+  <h2>Başlamadan önce bilmeniz gereken 3 şey</h2>
+  <div class="warn">
+   <div><b class="big">1 cm</b><b>Dikişleri kenardan 1 cm içeriden dikin.</b> İngilizce talimat "5/8 inç" (1,5 cm) diyor ama sizin kalıbınızda dikiş payı <b>1 cm</b> olarak eklenmiş. 1,5 cm dikerseniz pantolon her dikişte daralır.</div>
+   <div><b class="big">Esnek</b><b>Bu pantolon örme (streç) kumaş için.</b> Kalçası vücudunuzdan biraz dar çizilmiş. Dokuma kumaş (kot, keten) kullanmayın. 10 cm kumaşı enine çektiğinizde en az 12–13 cm'ye uzamalı.</div>
+   <div><b class="big">Zigzag</b><b>Düz dikiş değil, esnek dikiş kullanın.</b> Makinede dar zigzag (en 0,5–1, boy 2,5–3) ya da "streç dikiş" seçin, streç (ballpoint/jersey) iğne takın. Düz dikiş giyerken patlar.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band mint" id="olcu">
+ <div class="in two">
+  <div>
+   <h2>Ölçünüzü kontrol edin, gerekirse kalıbı değiştirin</h2>
+   <p>Mezurayla <b>çıplak ölçü</b> alın, mezurayı sıkmayın. Kendi ölçülerinizi yazın; aşağıda ne yapmanız gerektiği çıkar. Kutulardaki ilk değerler kalıbın kendi ölçüleri (örnek), kendinizinkiyle değiştirin.</p>
+   <svg viewBox="0 0 300 300" style="width:100%;max-width:330px" role="img" aria-label="Bel, kalça ve iç bacak ölçüsü nereden alınır">
+    <path d="M110 40 C100 70 98 90 102 110 C90 140 86 160 92 180 L104 290 L140 290 L150 190 L160 290 L196 290 L208 180 C214 160 210 140 198 110 C202 90 200 70 190 40Z" fill="var(--yuz)" opacity=".85"/>
+    <ellipse cx="150" cy="96" rx="52" ry="9" fill="none" stroke="var(--acc)" stroke-width="3"/>
+    <ellipse cx="150" cy="150" rx="62" ry="10" fill="none" stroke="var(--acc)" stroke-width="3"/>
+    <path d="M150 192 V290" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 4"/>
+    <g font-size="15" font-weight="600" fill="var(--ink)">
+     <text x="210" y="92">Bel</text><text x="210" y="108" font-size="12" font-weight="400">en ince yer</text>
+     <text x="220" y="148">Kalça</text><text x="220" y="164" font-size="12" font-weight="400">en geniş yer</text>
+     <text x="40" y="250">İç bacak</text><text x="18" y="266" font-size="12" font-weight="400">ağdan bileğe</text>
+    </g>
+   </svg>
+  </div>
+  <div>
+   <form id="f" onsubmit="return false">
+    <label>Boy (cm)<input id="boy" type="number" inputmode="decimal" value="170"></label>
+    <label>Bel (cm)<input id="bel" type="number" inputmode="decimal" value="93"></label>
+    <label>Kalça (cm)<input id="kalca" type="number" inputmode="decimal" value="119"></label>
+    <label>İç bacak (cm)<input id="ic" type="number" inputmode="decimal" placeholder="bilmiyorsanız boş bırakın"></label>
+   </form>
+   <p class="small" style="margin-top:8px">Hesap kalıbın ölçü sayfasına (US 20) ve beden tablonuza göre yapılır.</p>
+   <div class="out" id="out"></div>
+  </div>
+ </div>
+ <div class="in" style="margin-top:28px">
+  <h3>Boyu nasıl uzatır ya da kısaltırım?</h3>
+  <div class="two">
+   <svg viewBox="0 0 320 230" role="img" aria-label="Kalıbı diz üstünden kesip açma veya bindirme">
+    <path d="M40 20 L120 20 L126 70 Q128 84 140 86 L132 210 L56 210 Q44 110 40 20Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+    <path d="M43 120 L136 120" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M190 20 L270 20 L276 70 Q278 84 290 86 L286 116 L193 116 Q190 70 190 20Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+    <rect x="190" y="116" width="100" height="22" fill="var(--astar)" opacity=".7"/>
+    <path d="M193 138 L286 138 L282 230 L206 230 Q198 190 193 138Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>
+    <path d="M86 40 V190 M86 40 l-5 8 M86 40 l5 8 M86 190 l-5 -8 M86 190 l5 -8" stroke="var(--soft)" stroke-width="1.3" fill="none"/>
+    <g font-size="13" fill="var(--ink)"><text x="140" y="124">kesme çizgisi</text><text x="96" y="160" fill="var(--soft)">düz boy</text><text x="200" y="131" font-weight="600">+ eklenen kâğıt</text></g>
+   </svg>
+   <div>
+    <ul>
+     <li><b>5 cm'ye kadar</b> fark: Ön ve arka kalıbın paça ucunu aynı miktar aşağı uzatın (ya da yukarı kısaltın). Bacak düz olduğu için yeterli.</li>
+     <li><b>5 cm'den fazla</b>: Ağ ile diz arasında, düz boy okuna dik bir çizgi çizin. Kalıbı keserek araya kâğıt ekleyin (uzatma) ya da üst üste bindirin (kısaltma). Kenar çizgilerini yeniden düzgünce birleştirin.</li>
+     <li>Ön ve arka parçaya <b>her zaman aynı miktarı</b> uygulayın, yoksa dikişler eşleşmez.</li>
+     <li>Belde fark varsa kalıbı değiştirmeyin: bel lastikli, lastiği kendinize göre keseceksiniz.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="malzeme">
+ <div class="in">
+  <h2>Alışveriş ve hazırlık listesi</h2>
+  <ul class="mat">
+   <li><b>Örme kumaş</b>, enine esneyen (süprem, interlok, ponte, kaşkorse): 150 cm ende yaklaşık <b>2,3–2,5 m</b> (tahmini; kesmeden önce parçaları yere dizip kontrol edin).</li>
+   <li><b>Cep astarı</b> için ince kumaş: 0,5 m (ana kumaş da olur).</li>
+   <li><b>Bel lastiği</b>, 4 cm eninde: 1 m.</li>
+   <li>Kumaşa uygun renkte <b>polyester iplik</b>.</li>
+   <li><b>Streç / jersey makine iğnesi</b> (no. 75–90).</li>
+   <li>Toplu iğne veya klips, terzi tebeşiri, kumaş makası, mezura.</li>
+   <li>Büyük <b>çengelli iğne</b> (lastiği geçirmek için), el iğnesi.</li>
+   <li>Ütü ve ütü masası. A4 kâğıt yazıcı, bant.</li>
+   <li>Kumaşı kesmeden önce <b>yıkayıp kurutun</b>; çekmesi sonradan olmasın.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band mint" id="kalip">
+ <div class="in two">
+  <div>
+   <h2>Kalıp sayfalarını yazdırıp birleştirin</h2>
+   <ul>
+    <li>Yazıcıda <b>A4</b> ve <b>"Gerçek boyut / %100"</b> seçin. "Sayfaya sığdır" kapalı olsun.</li>
+    <li>Önce yalnızca <b>1. sayfayı</b> yazdırın. Kare cetvelle 10,15 × 10,15 cm (4 inç) olmalı. Değilse ayarı düzeltin.</li>
+    <li>Sonra 4.–31. sayfaları yazdırın. Her sayfada büyük bir numara var: <b>"satır / sütun"</b>. 2/3 = yukarıdan 2. sıra, soldan 3. sayfa.</li>
+    <li>Her sayfanın sağ kenarını kesikli çizgiden kesin, yanındakinin üstüne bindirip bantlayın. Önce her satırı yan yana, sonra satırları alt alta birleştirin.</li>
+    <li><b>3/6 ve 4/6 boş olduğu için yazdırılmamış</b>, o köşe boş kalacak; bu normal.</li>
+    <li>Parçaları <b>dış çizgiden</b> kesin. İç çizgi dikiş çizgisidir; aradaki 1 cm dikiş payıdır.</li>
+   </ul>
+  </div>
+  <svg id="grid" viewBox="0 0 330 300" role="img" aria-label="6 sütun 5 satırlık kalıp sayfa haritası"></svg>
+ </div>
+</section>
+
+<section class="band" id="kesim">
+ <div class="in">
+  <h2>Kumaşı katlayıp kesin</h2>
+  <div class="two">
+   <svg viewBox="0 0 360 300" role="img" aria-label="Kumaş üzerinde kesim yerleşimi">
+    <rect x="10" y="20" width="200" height="270" fill="var(--yuz)" opacity=".25" stroke="var(--yuz)"/>
+    <path d="M10 20 V290" stroke="var(--acc)" stroke-width="3"/>
+    <text x="16" y="14" font-size="13" fill="var(--ink)">kumaş ikiye katlı (yüz yüze)</text>
+    <text transform="translate(26 260) rotate(-90)" font-size="12" fill="var(--acc)" font-weight="600">katlanan kenar</text>
+    <path d="M40 30 L104 30 L108 74 Q110 86 122 88 L114 180 L54 180 Q44 100 40 30Z" fill="var(--card)" stroke="var(--ink)"/>
+    <text x="58" y="120" font-size="14" font-weight="600" fill="var(--ink)">1 Ön ×2</text>
+    <path d="M130 30 L196 26 L198 90 Q200 104 208 108 L200 280 L140 280 Q132 150 130 30Z" fill="var(--card)" stroke="var(--ink)"/>
+    <text x="142" y="160" font-size="14" font-weight="600" fill="var(--ink)">2 Arka ×2</text>
+    <path d="M78 40 V170 M164 50 V260" stroke="var(--soft)" stroke-width="1.2"/>
+    <path d="M78 40 l-4 7 M78 40 l4 7 M164 50 l-4 7 M164 50 l4 7" stroke="var(--soft)" fill="none"/>
+    <rect x="40" y="196" width="80" height="18" fill="var(--card)" stroke="var(--ink)"/>
+    <text x="44" y="230" font-size="12" fill="var(--ink)">4 Bel bandı ×1 (tek kat)</text>
+    <rect x="230" y="20" width="120" height="120" fill="var(--astar)" opacity=".5" stroke="var(--astar)"/>
+    <text x="236" y="14" font-size="13" fill="var(--ink)">cep astarı</text>
+    <path d="M244 34 q36 -6 40 30 q4 30 -40 36Z M296 34 q36 -6 40 30 q4 30 -40 36Z" fill="var(--card)" stroke="var(--ink)"/>
+    <text x="240" y="126" font-size="13" font-weight="600" fill="var(--ink)">3 Cep torbası ×4</text>
+    <path d="M232 190 H350 M232 190 l8 -5 M232 190 l8 5 M350 190 l-8 -5 M350 190 l-8 5" stroke="var(--acc)" stroke-width="2" fill="none"/>
+    <text x="232" y="214" font-size="13" fill="var(--ink)">kumaş bu yöne esnemeli</text>
+    <text x="232" y="230" font-size="13" fill="var(--ink)">(vücudun etrafı)</text>
+   </svg>
+   <div>
+    <ul>
+     <li>Kumaşı <b>yüzleri içe gelecek şekilde</b> ikiye katlayın. Böylece tek kesimde bir sol, bir sağ parça çıkar.</li>
+     <li>Kalıptaki <b>uzun düz çizgi (düz boy)</b>, kumaşın kenarına (kenar çizgisi) paralel olmalı. Cetvelle iki ucundan ölçüp eşitleyin.</li>
+     <li><b>Ön (1)</b> ×2 ve <b>Arka (2)</b> ×2 ana kumaştan. Arka parça daha geniş ve ağı daha uzun; karıştırmayın.</li>
+     <li><b>Cep torbası (3)</b> ×4, astardan (iki kat katlı kumaşta iki kez kesin).</li>
+     <li><b>Bel bandı (4)</b> ×1, uzun kenarı kumaşın <b>esneyen yönünde</b>. Uzun olduğu için açık (tek kat) kumaşa koyun.</li>
+     <li>Kalıptaki küçük üçgen <b>çentikleri</b> kumaşa taşıyın: kenara 3 mm'lik minik bir kesik atın. Dikerken bunları eşleştireceksiniz.</li>
+     <li>Her parçanın tersine tebeşirle "ön", "arka" yazın.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band mint" id="dikis">
+ <div class="in">
+  <h2>Dikiş sırası: 11 adım</h2>
+  <p>Her dikişin başında ve sonunda 3–4 ilmek ileri-geri yapın (sağlamlaştırma). Her dikişten sonra ütüleyin; ütü işi yarı yarıya kolaylaştırır.</p>
+  <div class="legend">
+   <span><i style="background:var(--yuz)"></i>kumaşın yüzü</span>
+   <span><i style="background:var(--ters);border:1px solid var(--line)"></i>kumaşın tersi</span>
+   <span><i style="background:var(--astar)"></i>cep astarı</span>
+   <span><i style="background:none;border-top:3px dashed var(--dik);height:0"></i>dikeceğiniz yer</span>
+  </div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band" id="sozluk">
+ <div class="in">
+  <h2>Talimattaki kelimelerin anlamı</h2>
+  <div class="gloss" id="gloss"></div>
+ </div>
+</section>
+
+<section class="band mint" id="sorun">
+ <div class="in">
+  <h2>Sorun çıkarsa</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Ne oluyor</th><th>Neden</th><th>Ne yapmalı</th></tr></thead>
+   <tbody id="sorunlar"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<footer class="band"><div class="in"><p>Kaynak: kalıbınızın US 20 ölçü sayfası, İngilizce dikiş talimatı ve beden tablosu. Kumaş miktarı tahminidir; kesmeden önce parçaları yerleştirip kontrol edin.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// --- page grid map
+const missing=['3/6','4/6'],piece={'1/1':'B','1/2':'B','2/1':'B','2/2':'B','3/1':'B','3/2':'B','4/1':'B','4/2':'B','1/3':'B','1/4':'F','1/5':'F','2/4':'F','2/5':'F','3/4':'F','3/5':'F','4/4':'F','4/5':'F','1/6':'C','5/1':'W','5/2':'W','5/3':'W','5/4':'W','5/5':'W','5/6':'W'};
+let g='';
+for(let r=1;r<=5;r++)for(let c=1;c<=6;c++){const k=r+'/'+c,x=10+(c-1)*52,y=10+(r-1)*52,m=missing.includes(k),p=piece[k];
+ const fill=m?'none':p==='B'?'var(--yuz)':p==='F'?'var(--yuz)':p==='C'?'var(--astar)':p==='W'?'var(--ters)':'var(--card)';
+ g+=`<rect x="${x}" y="${y}" width="48" height="48" rx="4" fill="${fill}" fill-opacity="${p==='F'?.6:1}" stroke="var(--ink)" stroke-dasharray="${m?'4 3':'0'}" stroke-opacity=".5"/><text x="${x+24}" y="${y+30}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${m?'boş':k}</text>`;}
+g+=`<g font-size="13" fill="var(--ink)"><text x="10" y="284">koyu: arka (2) · açık: ön (1) · pembe: cep (3) · alt sıra: bel bandı (4)</text></g>`;
+$('grid').innerHTML=g;
+
+// --- calculator
+const sizes=['US 2','US 4','US 6','US 8','US 10','US 12','US 14','US 16','US 18','US 20','US 22','US 24','US 26','US 28','US 30'];
+const hips=[87.5,90,93,95,98,101.5,105.5,109,114,119,126,132,139,146,156];
+const num=i=>{const v=parseFloat(($(i).value||'').replace(',','.'));return isFinite(v)&&v>0?v:null};
+const f1=n=>(Math.round(n*10)/10).toLocaleString('tr-TR');
+function calc(){
+ const boy=num('boy'),bel=num('bel'),kal=num('kalca'),ic=num('ic');let h='';
+ if(kal){let i=hips.findIndex(x=>x>=kal-1.5);if(i<0)i=hips.length-1;const s=sizes[i],d=kal-119;
+  const msg=Math.abs(d)<=4?'US 20 beden uygun. Örme kumaş bu farkı karşılar.':d>0?`Kalçanız US 20'den ${f1(d)} cm büyük. <b>${s}</b> kalıbını yazdırmanız daha iyi olur.`:`Kalçanız US 20'den ${f1(-d)} cm küçük. <b>${s}</b> kalıbı size daha iyi oturur.`;
+  h+=`<div>Beden (kalçaya göre)<b>${s}</b>${msg}</div>`;}
+ let est=false,ins=ic;if(!ins&&boy){ins=70.3+(boy-170)*0.45;est=true}
+ if(ins){const d=ins-70.3,a=Math.abs(d);
+  const msg=a<1?'Boy değişikliği gerekmez.':`Ön ve arka kalıbı ${f1(a)} cm ${d>0?'uzatın':'kısaltın'}${a<=5?' (paça ucundan).':' (diz üstünden kesip '+(d>0?'açarak':'bindirerek')+').'}`;
+  h+=`<div>Boy ayarı<b>${a<1?'Gerekmez':(d>0?'+':'−')+f1(a)+' cm'}</b>${msg}${est?' <span class="small">İç bacak ölçüsü girilmediği için boydan tahmin edildi; ölçmek daha güvenli.</span>':''}</div>`;}
+ if(bel){const lo=bel-5,hi=bel-2.5;
+  h+=`<div>Bel lastiği<b>${f1(lo)}–${f1(hi)} cm</b>Talimat "bel ölçünüz eksi 2,5–5 cm" diyor; kalıpta 76,8 cm yazıyor (daha sıkı). <b>${f1(hi+3)} cm</b> kesin, provada kısaltın.${bel>98?` <span class="small">Beliniz bel bandından (93 cm) epey büyük; bel bandı kalıbını yan dikiş çizgisinden kesip ${f1(bel-93)} cm uzatın.</span>`:''}</div>`;}
+ $('out').innerHTML=h||'<div>Ölçülerinizi yazın.</div>';
+}
+$('f').addEventListener('input',calc);calc();
+
+// --- step drawings
+const Y='var(--yuz)',T='var(--ters)',A='var(--astar)',D='var(--dik)',K='var(--ink)';
+const W=(b)=>`<svg viewBox="0 0 320 220" role="img">${b}</svg>`;
+const front=(tx,fill,op=1)=>`<path transform="translate(${tx})" d="M20 20 L90 20 L95 70 Q97 82 108 84 L100 200 L32 200 Q22 110 20 20Z" fill="${fill}" fill-opacity="${op}" stroke="${K}" stroke-width="1.2"/>`;
+const lbl=(x,y,t,s=13,w=600)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${K}">${t}</text>`;
+const dash=(d)=>`<path d="${d}" fill="none" stroke="${D}" stroke-width="2.6" stroke-dasharray="7 5"/>`;
+const steps=[
+ {t:'Kenarları temizleyin',s:W(front(40,Y)+front(170,Y)+`<path d="M62 22 l-4 6 l5 6 l-4 6 l5 6 l-4 6 l5 6 l-4 6 l5 6 l-3 6 l5 6 l-3 6 l4 6 l-2 6 l4 6 l-2 6 l4 6 l-1 6 l3 6 l-1 6 l3 6 l-1 6 l3 6 l0 6 l3 6 l0 6 l3 6 l0 6" fill="none" stroke="${D}" stroke-width="2"/>`+lbl(64,214,'yan kenar')+lbl(222,214,'iç bacak kenarı')+`<path d="M276 88 l5 6 l-5 6 l5 6 l-5 6 l5 6 l-5 6 l5 6 l-5 6 l5 6 l-5 6 l5 6 l-5 6 l5 6 l-5 6 l5 6 l-5 6 l5 6" fill="none" stroke="${D}" stroke-width="2"/>`),
+  b:['Ön ve arka parçaların <b>yan kenarlarını</b> ve <b>iç bacak kenarlarını</b> tek tek overlok ya da geniş zigzagla temizleyin.','Ağ (oturma) eğrisini ve beli şimdilik bırakın.'],tip:'Örme kumaş genelde sökülmez; overlokunuz yoksa bu adımı atlayabilirsiniz.'},
+ {t:'Cep torbalarını yan kenarlara dikin',s:W(front(30,Y)+`<path d="M52 60 q-50 10 -44 60 q6 30 46 26Z" fill="${A}" stroke="${K}" stroke-width="1.2"/>`+dash('M54 58 L60 148')+`<path d="M190 20 L262 16 L264 80 Q266 94 276 98 L268 200 L200 200 Q192 110 190 20Z" fill="${Y}" stroke="${K}" stroke-width="1.2"/><path d="M193 60 q-46 10 -40 60 q6 30 44 26Z" fill="${A}" stroke="${K}" stroke-width="1.2"/>`+dash('M195 58 L198 148')+lbl(80,214,'ön')+lbl(222,214,'arka')+lbl(6,170,'1 cm',12,400)),
+  b:['Her ön ve arka parçanın yan kenarına bir cep torbası koyun: <b>yüz yüze</b>, çentikler üst üste.','Toplu iğneyle tutturun, kenardan <b>1 cm</b> içeriden dikin.','4 parçanın hepsine bir torba gelecek.']},
+ {t:'Torbaları dışa açın, ütüleyin',s:W(front(120,Y)+`<path d="M142 60 q-60 0 -70 44 q-6 40 72 42Z" fill="${A}" stroke="${K}" stroke-width="1.2"/>`+dash('M136 62 L140 146')+`<path d="M60 40 l20 18 l-26 10Z" fill="${K}" opacity=".7"/><rect x="40" y="26" width="34" height="16" rx="6" fill="${K}" opacity=".7"/>`+lbl(50,190,'cep torbası',13)+lbl(160,214,'2–3 mm yakından dik',12,400)),
+  b:['Torbayı parçadan dışarı doğru açın, dikiş payını <b>torbaya doğru</b> ütüleyin.','Torbanın üzerinden, birleşim çizgisine 2–3 mm yakın bir dikiş atın; dikiş payı da altında kalsın. Böylece astar dışarı görünmez.']},
+ {t:'Yan dikişi cebin etrafından dönerek dikin',s:W(`<path d="M130 20 L200 20 L205 70 Q207 82 218 84 L210 200 L142 200 Q132 110 130 20Z" fill="${Y}" stroke="${K}" stroke-width="1.2"/><path d="M128 18 L200 14 L202 80 Q204 94 214 98 L206 204 L138 204 Q130 110 128 18Z" fill="${T}" stroke="${K}" stroke-width="1.2" fill-opacity=".92"/><path d="M134 60 q-62 4 -64 46 q0 36 70 40Z" fill="${A}" stroke="${K}" stroke-width="1.2"/>`+dash('M130 22 L134 58 Q78 62 76 104 Q78 140 140 146 L144 202')+`<path d="M84 136 l-8 -8 M84 136 l-10 2" stroke="${D}" stroke-width="2.5"/>`+lbl(228,60,'arka (tersi)')+lbl(228,76,'önün üstünde',12,400)+lbl(20,40,'torbalar')+lbl(20,56,'üst üste',12,400)),
+  b:['Aynı bacağın ön ve arka parçasını <b>yüz yüze</b> koyun; çentikleri ve cep torbalarını üst üste getirin.','Belden başlayın: yan kenardan aşağı inin, cep torbasının kenarından dönün, sonra yan kenardan paçaya kadar devam edin.','Cep torbalarını <b>öne doğru</b> yatırıp ütüleyin.','Diğer bacak için tekrarlayın.'],tip:'Cep ağzı (iki çentik arası) yan kenarda dikilmeden açık kalır; elinizi oradan sokacaksınız.'},
+ {t:'İç bacak dikişi: her bacak bir boru olur',s:W(`<path d="M120 20 L210 20 L214 70 Q220 90 236 96 L224 206 L132 206 Q116 110 120 20Z" fill="${T}" stroke="${K}" stroke-width="1.2"/>`+dash('M232 100 L221 204')+`<path d="M60 70 a20 34 0 1 0 0.1 0" fill="none" stroke="${K}" stroke-width="1.2"/>`+lbl(30,130,'boru gibi',12,400)+lbl(240,150,'iç bacak')+lbl(240,166,'dikişi',12,400)+lbl(132,214,'tersi dışta',12,400)),
+  b:['Bacağı ters yüzü dışarıda kalacak şekilde, iç bacak kenarlarını <b>yüz yüze</b> getirin, çentikleri eşleyin.','Ağdan paçaya doğru dikin. Dikiş payını açarak ütüleyin.','İki bacak da şimdi birer boru oldu.']},
+ {t:'Ağ dikişi: bir bacağı diğerinin içine sokun',s:W(`<path d="M60 30 L150 30 L156 90 Q162 112 180 116 L166 210 L74 210 Q56 120 60 30Z" fill="${T}" stroke="${K}" stroke-width="1.2"/><path d="M190 30 L260 30 L262 120 Q240 112 176 116 Q166 112 160 90 L156 30Z" fill="${Y}" stroke="${K}" stroke-width="1.2" opacity=".9"/>`+dash('M154 30 L158 90 Q164 112 182 116')+`<path d="M166 70 L178 108" stroke="${D}" stroke-width="5" stroke-opacity=".35"/>`+lbl(70,120,'sol bacak')+lbl(70,136,'tersi dışta',12,400)+lbl(200,60,'sağ bacak')+lbl(200,76,'yüzü dışta, içeride',12,400)+lbl(186,150,'çentikler arası',12,400)+lbl(186,166,'2. dikiş 6 mm',12,400)),
+  b:['Bir bacağı <b>yüzü dışta</b> çevirin, diğerini <b>tersi dışta</b> bırakın.','Yüzü dıştaki bacağı, öbürünün içine sokun. Şimdi ağ kenarları yüz yüze.','İç bacak dikişlerini ve çentikleri üst üste getirip tutturun. Ön belden başlayıp U şeklinde arka bele kadar dikin.','Ön ve arka çentikler arasına (en kavisli kısım) ilk dikişten <b>6 mm</b> uzağa ikinci bir dikiş atın, fazlasını kesip overloklayın.','İçteki bacağı dışarı çekin. Pantolon artık şekil aldı!'],tip:'Arka ağ ön ağdan uzundur; uzun taraf arkaya gelmeli.'},
+ {t:'Bel bandını halka yapın',s:W(`<rect x="20" y="40" width="280" height="44" fill="${Y}" stroke="${K}" stroke-width="1.2"/><path d="M20 62 H300" stroke="${K}" stroke-dasharray="3 3"/>`+lbl(130,58,'katlama çizgisi',12,400)+`<ellipse cx="160" cy="160" rx="110" ry="30" fill="none" stroke="${Y}" stroke-width="18"/>`+dash('M268 136 V150 M268 170 V184')+`<path d="M276 150 V170" stroke="${K}" stroke-width="2"/>`+lbl(282,166,'5 cm',12,600)+lbl(190,214,'açık bırakılan boşluk',12,400)),
+  b:['Bel bandının iki kısa ucunu <b>yüz yüze</b> getirip dikin, halka olsun. Ortada lastiği geçirmek için <b>5 cm açıklık</b> bırakın. Dikiş payını açarak ütüleyin.','Bandı uzunlamasına, ortadaki katlama çizgisinden <b>ters ters</b> (yüzler dışta) ikiye katlayın, ütüleyin. Ham kenarları tutturun.'],tip:'Sizin kalıpta bandın birleşim yeri arka ortada değil, yan dikişte (kalıpta "SIDE SEAM" yazar). Boşluk iç tarafta kalsın.'},
+ {t:'Bandı pantolonun beline takın',s:W(`<path d="M60 90 L260 90 L270 210 L50 210Z" fill="${Y}" stroke="${K}" stroke-width="1.2"/><path d="M160 90 L160 210" stroke="${K}" stroke-opacity=".5"/><rect x="60" y="58" width="200" height="32" fill="${Y}" stroke="${K}" stroke-width="1.2" opacity=".75"/>`+dash('M60 84 H260')+`<path d="M60 80 H260" stroke="${D}" stroke-width="1.6" stroke-dasharray="4 4" opacity=".6"/>`+[80,120,160,200,240].map(x=>`<circle cx="${x}" cy="88" r="3.5" fill="${K}"/><path d="M${x} 88 v-14" stroke="${K}"/>`).join('')+lbl(70,50,'katlı bel bandı (ham kenar aşağıda)',12,400)+lbl(110,150,'pantolon yüzü dışta',12,400)),
+  b:['Pantolon yüzü dışta. Katlı bandı belin üzerine koyun, <b>ham kenarlar</b> pantolonun bel kenarıyla aynı hizada.','Bandın ön orta, arka orta ve yan işaretlerini pantolonun ağ dikişlerine ve yan dikişlerine denk getirip tutturun. Band pantolondan kısadır; aralara eşit dağıtın.','Bandı hafifçe gererek, pantolonu germeden dikin. 6 mm yukarıya ikinci bir dikiş atın, fazlayı kesip dikiş payını aşağı ütüleyin.']},
+ {t:'Lastiği geçirin, prova yapın',s:W(`<rect x="20" y="70" width="280" height="44" fill="${Y}" stroke="${K}" stroke-width="1.2"/><rect x="20" y="82" width="190" height="20" fill="var(--card)" stroke="${K}" stroke-dasharray="4 3"/><path d="M206 84 h40 a6 6 0 0 1 0 16 h-40" fill="none" stroke="${K}" stroke-width="2.5"/><path d="M200 92 L250 92" stroke="${K}" stroke-width="2"/>`+lbl(40,96,'lastik',13)+lbl(210,140,'çengelli iğne',13)+lbl(20,180,'Uçları 2,5 cm bindir, kare şeklinde zigzagla',12,400)+`<rect x="120" y="190" width="40" height="18" fill="var(--card)" stroke="${K}"/><rect x="140" y="190" width="40" height="18" fill="var(--card)" stroke="${K}" opacity=".8"/><path d="M140 190 L160 208 M160 190 L140 208 M140 190 H160 V208 H140Z" stroke="${D}" stroke-width="2" fill="none"/>`),
+  b:['Lastiği hesaplayıcıdaki uzunlukta kesin (biraz uzun kesin).','Ucuna büyük çengelli iğne takın, açıklıktan sokup bandın içinde ilerletin. Diğer ucunu kaçmasın diye kumaşa iğneleyin.','Uçları üst üste getirip çengelli iğneyle tutturun, <b>pantolonu giyip deneyin</b>. Rahat ama kaymayan olana kadar ayarlayın.','Uçları 2,5 cm bindirip zigzagla kare şeklinde dikin.'],tip:'Lastik bandın içinde kıvrılmasın; dikmeden önce düz olduğunu kontrol edin.'},
+ {t:'Bel bandındaki açıklığı kapatın',s:W(`<rect x="20" y="80" width="280" height="50" fill="${Y}" stroke="${K}" stroke-width="1.2"/><path d="M130 105 H190" stroke="${K}" stroke-width="2"/><path d="M134 100 q4 10 8 0 q4 10 8 0 q4 10 8 0 q4 10 8 0 q4 10 8 0 q4 10 8 0" fill="none" stroke="${D}" stroke-width="2"/><path d="M190 100 L250 50" stroke="${K}" stroke-width="2"/><ellipse cx="252" cy="48" rx="4" ry="2" fill="none" stroke="${K}" transform="rotate(-40 252 48)"/>`+lbl(70,170,'el iğnesiyle gizli dikiş',13)),
+  b:['Lastiği bandın içine iyice yerleştirin.','Açıklığı el iğnesiyle küçük, görünmez ilmeklerle (gizli dikiş) kapatın.','Lastiği bel boyunca eşit dağıtın.']},
+ {t:'Paçaları kıvırıp dikin',s:W(`<path d="M60 20 L150 20 L156 160 L54 160Z" fill="${Y}" stroke="${K}" stroke-width="1.2"/><path d="M54 160 L156 160 L158 196 L52 196Z" fill="${T}" stroke="${K}" stroke-width="1.2"/><path d="M54 160 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l2 -3" fill="none" stroke="${D}" stroke-width="2"/><path d="M200 60 V150 M210 60 V150" stroke="${D}" stroke-width="2.4" stroke-dasharray="6 4"/>`+lbl(166,180,'kıvrılan pay (tersi)',12,400)+lbl(188,46,'ya da',12,400)+lbl(178,172,'çift iğne',12,600)),
+  b:['Paçayı kalıptaki paça çizgisinden içe kıvırın, ütüleyin, toplu iğneyle tutturun.','Kıvrımın ham kenarına yakın yerden zigzagla dikin; ya da çift iğneyle yüz taraftan dikin.','Son bir kez tüm dikişleri ütüleyin. Bitti!'],tip:'Kumaş katı tutmuyorsa önce elle iri ilmeklerle teyelleyin.'}
+];
+$('steps').innerHTML=steps.map(s=>`<article class="step">${s.s}<div><h3>${s.t}</h3><ul>${s.b.map(x=>`<li>${x}</li>`).join('')}</ul>${s.tip?`<span class="tip"><b>İpucu:</b> ${s.tip}</span>`:''}</div></article>`).join('');
+
+// --- glossary & troubleshooting
+const gl=[['Yüz yüze (right sides together)','Kumaşların güzel (dış) yüzleri birbirine bakar; dikiş tersten yapılır.'],['Ters ters (wrong sides together)','Kumaşların iç yüzleri birbirine bakar; güzel yüzler dışta kalır.'],['Çentik (notch)','Kalıp kenarındaki küçük üçgen işaret. Parçaları doğru eşlemek içindir.'],['Dikiş payı (seam allowance)','Kenar ile dikiş çizgisi arası. Bu kalıpta 1 cm.'],['Düz boy (grainline)','Kalıptaki uzun ok. Kumaşın kenarına paralel durmalı.'],['Overlok / temizleme (serge, finish)','Kenarın sökülmemesi için özel makine ya da zigzagla kenarı sarmak.'],['Sağlamlaştırma (backstitch)','Dikişin başında ve sonunda birkaç ilmek geri gidip tekrar ileri dikmek.'],['Ağ dikişi (crotch seam)','Bacakların birleştiği, önden arkaya U şeklinde dikiş.'],['Teyel (baste)','Geçici, iri el dikişi. Sonra sökülür.'],['Gizli dikiş (slipstitch)','Dışarıdan görünmeyen küçük el dikişi.'],['Bel bandı tüneli (casing)','Lastiğin içinden geçtiği kumaş boru.'],['Ütüle (press)','Ütüyü sürtmeden bastırıp kaldırarak dikişi düzleştirmek.']];
+$('gloss').innerHTML=gl.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+const so=[['Makine ilmek atlıyor','Düz (normal) iğne kullanılıyor','Streç / jersey iğne takın.'],['Dikiş dalgalı, kumaş uzuyor','Kumaş dikerken çekiliyor','Kumaşı itmeyin, çekmeyin; dikiş boyunu 3\'e çıkarın, baskı ayağı basıncını azaltın.'],['Dikiş giyerken kopuyor','Düz dikiş kullanılmış','Dar zigzag ya da streç dikiş kullanın.'],['Pantolon dar geldi','1,5 cm payla dikilmiş olabilir','Bu kalıpta pay 1 cm; dikişleri kenara yaklaştırın.'],['Cep astarı dışarı görünüyor','3. adımdaki bastırma dikişi atlanmış','Torbayı açıp birleşim çizgisine yakın dikiş atın, ütüleyin.'],['Bel bandı kıvrılıyor','Lastik dar ya da bükülmüş','Lastiği düzeltin; lastiği bandın enine (4,3 cm) yakın seçin.']];
+$('sorunlar').innerHTML=so.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}</style>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
